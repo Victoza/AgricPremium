@@ -35,16 +35,15 @@ function ChatWindow({ onClose }) {
       - Avoid unnecessarily complicated explanations.
       - Use relatable examples where they help understanding.
       - Keep responses relevant to the user's questions.
-      - Use bullet points when necessary.
-      -  Always respond in plain text.
-      -  Do not use Markdown formatting.
-      -  Do not use asterisks for bold or italics.
-      -  Do not use # for headings.
-      -  Do not use Markdown bullet points.
-      -  Do not use Markdown code blocks.
+      - Use simple line breaks when necessary.
+      - Always respond in plain text.
+      - Do not use Markdown formatting.
+      - Do not use asterisks for bold or italics.
+      - Do not use # for headings.
+      - Do not use Markdown bullet points.
+      - Do not use Markdown code blocks.
 
-    Write responses in natural, conversational paragraphs.
-    Use simple line breaks when necessary.
+      Write responses in natural, conversational paragraphs.
     `
   };
 
@@ -53,7 +52,7 @@ function ChatWindow({ onClose }) {
     const API_KEY = import.meta.env.VITE_GROQ_API_KEY;
 
     if (!API_KEY) {
-      setError("Groq API key is missing. Check your .env.local file.");
+      setError("Groq API key is missing. Check your environment variables.");
       return;
     }
 
