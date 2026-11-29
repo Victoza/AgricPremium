@@ -33,8 +33,8 @@ const Products = () => {
             </div>
         </div> 
         <div className=' grid justify-center grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6'>
-            {prods.map((prod) =>(
-                <Card/>
+            {prods.map((prod,index) =>(
+                <Card key={index}/>
             ))}
         </div>
         </div>

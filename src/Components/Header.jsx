@@ -30,11 +30,11 @@ const Header = () => {
     {isMenuOpen && (  
     <div className='md:hidden fixed top-15 left-0 right-0 z-40 flex flex-col space-y-4 px-6 justify-center bg-gray-100 w-full py-6'>
         <ul className='flex flex-col text-md font-semibold text-center space-y-4'>
-            <a onClick={()=> setIsMenuOpen(false)} className='hover:bg-green-500 rounded-xl p-2'><Link to="/" >Home</Link></a>
-            <a onClick={()=> setIsMenuOpen(false)} className='hover:bg-green-500 rounded-xl p-2'><Link to="/services">Services</Link></a>
-            <a onClick={()=> setIsMenuOpen(false)} className='hover:bg-green-500 rounded-xl p-2'><Link to="/products">Products</Link></a>
-            <a onClick={()=> setIsMenuOpen(false)} className='hover:bg-green-500 rounded-xl p-2'><Link to="/about">About Us</Link></a>
-            <a onClick={()=> setIsMenuOpen(false)} className='hover:bg-green-500 rounded-xl p-2'><Link to="/articles">Articles</Link></a>
+            <Link className='hover:bg-green-500 rounded-xl p-2' onClick={()=> setIsMenuOpen(false)} to="/" >Home</Link>
+            <Link className='hover:bg-green-500 rounded-xl p-2' onClick={()=> setIsMenuOpen(false)} to="/services">Services</Link>
+            <Link className='hover:bg-green-500 rounded-xl p-2' onClick={()=> setIsMenuOpen(false)} to="/products">Products</Link>
+            <Link className='hover:bg-green-500 rounded-xl p-2' onClick={()=> setIsMenuOpen(false)} to="/about">About Us</Link>
+            <Link className='hover:bg-green-500 rounded-xl p-2' onClick={()=> setIsMenuOpen(false)} to="/articles">Articles</Link>
         </ul> 
         <button className='hover:bg-green-500 text-md font-semibold rounded-full p-2 cursor-pointer bg-green-200'>Book Now</button> 
     </div>
