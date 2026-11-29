@@ -10,6 +10,8 @@ import Services from './Components/Services'
 import Knowledge from './Components/Knowledge'
 
 const Home = () => {
+  const key =  import.meta.env.VITE_GROQ_API_KEY
+  console.log(key)
   return (
     <div>
       <Hero/>
