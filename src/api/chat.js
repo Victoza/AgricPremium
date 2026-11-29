@@ -10,6 +10,7 @@ export default async function handler(req, res) {
   try {
     // 2. Get the user's message
     const { messages } = req.body;
+    console.log("Received messages:", messages);
 
     // 3. Send the request to Groq
     const response = await fetch(

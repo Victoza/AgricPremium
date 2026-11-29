@@ -49,62 +49,73 @@ function ChatWindow({ onClose }) {
   };
 
   // Handle messages sent by the user
+  async function handleSend(text) {
+    const API_KEY = import.meta.env.VITE_GROQ_API_KEY;
 
-// Handle messages sent by the user
-async function handleSend(text) {
-  const newMessage = {
-    message: text,
-    sender: "user"
-  };
-
-  const updatedMessages = [...messages, newMessage];
-
-  setMessages(updatedMessages);
-  setError("");
-  setIsLoading(true);
-
-  try {
-    const response = await fetch("/api/chat", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        messages: [
-          systemPrompt,
-          ...updatedMessages.map((msg) => ({
-            role: msg.sender === "assistant" ? "assistant" : "user",
-            content: msg.message
-          }))
-        ]
-      })
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || "Something went wrong.");
+    if (!API_KEY) {
+      setError("Groq API key is missing. Check your .env.local file.");
+      return;
     }
 
-    const aiMessage = {
-      message: data.reply,
-      sender: "assistant"
+    const newMessage = {
+      message: text,
+      sender: "user"
     };
 
-    setMessages((previousMessages) => [
-      ...previousMessages,
-      aiMessage
-    ]);
+    const updatedMessages = [...messages, newMessage];
 
-  } catch (error) {
-    setError(error.message);
-    console.error("Chatbot Error:", error);
+    setMessages(updatedMessages);
+    setError("");
+    setIsLoading(true);
 
-  } finally {
-    setIsLoading(false);
+    try {
+      const response = await fetch(
+        "https://api.groq.com/openai/v1/chat/completions",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${API_KEY}`
+          },
+          body: JSON.stringify({
+            model: "qwen/qwen3.8-27b",
+            messages: [
+              systemPrompt,
+              ...updatedMessages.map((msg) => ({
+                role: msg.sender === "assistant" ? "assistant" : "user",
+                content: msg.message
+              }))
+            ]
+          })
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          data.error?.message || "Something went wrong with Groq."
+        );
+      }
+
+      const aiMessage = {
+        message: data.choices[0].message.content,
+        sender: "assistant"
+      };
+
+      setMessages((previousMessages) => [
+        ...previousMessages,
+        aiMessage
+      ]);
+
+    } catch (error) {
+      setError(error.message);
+      console.error("Groq API Error:", error);
+
+    } finally {
+      setIsLoading(false);
+    }
   }
-}
-
 
   // Portal destination
   const modalRoot = document.getElementById("modal-root");
