@@ -30,7 +30,7 @@ function ChatInput({onSend}) {
         />
 
         <button
-          type="button"
+          type="submit"
           className="bg-gradient-to-r from-green-500 to-green-600 text-white px-7 py-3 cursor-pointer rounded-full text-sm font-semibold hover:opacity-90 transition"
         >
           Send
